@@ -41,7 +41,7 @@ export default function Page() {
           <Feature
             band
             title="Hire a teammate in seconds"
-            body="Give them a name, a job and a few instructions. Each one gets its own face and follows your instructions in every chat."
+            body="Give them a name, a job and a few instructions. Each one gets its own face and remembers what matters between chats."
           >
             <HireCard />
           </Feature>
