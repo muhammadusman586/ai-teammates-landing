@@ -1,8 +1,8 @@
+import Link from "next/link"
 import { ArrowDown, Check, Lock, Monitor, Terminal } from "lucide-react"
 
 import { ChatAvatar } from "@/components/chat-avatar"
 import { ChatSequence } from "@/components/chat-sequence"
-import { RotatingWords } from "@/components/rotating-words"
 import { TeamGallery } from "@/components/team-gallery"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -16,13 +16,13 @@ export default function Page() {
   return (
     <div className="min-h-svh bg-background text-foreground">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        <a
-          href="#"
+        <Link
+          href="/"
           className="flex items-center gap-2 font-semibold tracking-tight"
         >
           <ChatAvatar seed="ai-teammates" className="size-7" />
           ai-teammates
-        </a>
+        </Link>
         <a
           href={`${APP_URL}/sign-in`}
           className={cn(
@@ -41,7 +41,7 @@ export default function Page() {
           <Feature
             band
             title="Hire a teammate in seconds"
-            body="Give them a name, a job and a few instructions. Each teammate gets its own face and remembers how you want the work done."
+            body="Give them a name, a job and a few instructions. Each one gets its own face and follows your instructions in every chat."
           >
             <HireCard />
           </Feature>
@@ -49,7 +49,7 @@ export default function Page() {
           <Feature
             flip
             title="Every teammate gets its own computer in the cloud"
-            body="A private Linux desktop with a terminal, files and a browser. Your teammate runs commands, reads and writes files, clicks and types, and shows you screenshots of what it did."
+            body="A private Linux desktop with a terminal and files. Your teammate writes code, runs it and saves the results. Open its screen from your one-on-one chat to see it live."
           >
             <ComputerCard />
           </Feature>
@@ -57,7 +57,7 @@ export default function Page() {
           <Feature
             band
             title="Put the whole team in one group chat"
-            body="Ask a question and the right teammate answers. If someone else fits the job better, they hand it off, just like a real team."
+            body="Pick who answers. If another teammate's job fits better, they pass your message on and say why."
           >
             <GroupChatCard />
           </Feature>
@@ -117,38 +117,21 @@ function Hero() {
   return (
     <section className="relative flex min-h-[calc(100svh-3.75rem)] flex-col items-center justify-center px-4 pb-24 text-center sm:px-6">
       <ChatAvatar seed="Ada" animated className="size-20" />
-      <h1 className="mt-8 text-[2.2rem] leading-[1.08] font-semibold tracking-tight sm:text-6xl md:text-7xl">
-        <span className="inline-flex flex-wrap items-center justify-center gap-x-3">
-          Teammates
-          {/* Faces, comma and "AI that" wrap as one unit so the comma never starts a line */}
-          <span className="inline-flex items-center whitespace-nowrap">
-            <span className="mr-1 inline-flex -space-x-3" aria-hidden>
-              {["Rex", "Mia", "Juno"].map((seed) => (
-                <ChatAvatar
-                  key={seed}
-                  seed={seed}
-                  className="size-10 ring-4 ring-background sm:size-14"
-                />
-              ))}
-            </span>
-            , AI that
-          </span>
-        </span>
-        <span className="block min-h-[1.15em] sm:h-[1.15em] sm:overflow-hidden">
-          <RotatingWords
-            words={[
-              "writes your code",
-              "researches for you",
-              "browses the web",
-              "runs your scripts",
-              "works as a team",
-            ]}
-          />
-        </span>
+      <h1 className="mt-8 text-[2.2rem] leading-[1.08] font-semibold tracking-tight text-balance sm:text-6xl md:text-7xl">
+        AI teammates{" "}
+        <span
+          className="inline-flex -space-x-2 align-middle whitespace-nowrap"
+          aria-hidden
+        >
+          {["Rex", "Mia", "Juno"].map((seed) => (
+            <ChatAvatar key={seed} seed={seed} className="size-10 sm:size-14" />
+          ))}
+        </span>{" "}
+        <span className="block text-balance">with their own computers</span>
       </h1>
       <p className="mt-6 max-w-md text-balance text-muted-foreground">
-        Hire AI teammates that each have their own computer. Chat one-on-one, or
-        put them in a group and let them hand work to each other.
+        Give each one a job. They run code, handle files and pass work to each
+        other.
       </p>
       <div className="mt-8 flex w-full max-w-sm flex-col gap-3">
         <a href={`${APP_URL}/sign-up`} className={cn(buttonVariants(), pill)}>
@@ -256,10 +239,10 @@ function HireCard() {
       <ChatHeader seed="Ada" name="New teammate" status="Hiring…" />
       {[
         ["Name", "Ada"],
-        ["Job", "Market research analyst"],
+        ["Job", "Project planner"],
         [
           "Instructions",
-          "Cite every source. Summaries under 200 words, tables when comparing.",
+          "Turn every goal into short steps. Put the riskiest one first.",
         ],
       ].map(([label, value]) => (
         <div key={label} className="rounded-xl bg-muted px-3 py-2">
@@ -279,21 +262,25 @@ function ComputerCard() {
     <Phone>
       <ChatHeader seed="Rex" name="Rex" status="Using the computer…" />
       <ChatSequence>
-        <YouSay>Can you check why the tests fail?</YouSay>
+        <YouSay>
+          Write a script that finds repeated lines in a file, and test it.
+        </YouSay>
         <div className="rounded-2xl border bg-background p-3">
           <div className="mb-2 flex items-center gap-2 text-muted-foreground">
             <Terminal className="size-3.5" /> Terminal
           </div>
           <pre className="overflow-hidden rounded-lg bg-neutral-900 p-2 font-mono text-[0.65rem] leading-relaxed text-neutral-100">
-            {"$ npm test\n✗ 1 failed, 41 passed\n$ npm test\n✓ 42 passed"}
+            {
+              "$ python3 repeats.py notes.txt\nline 4 repeats line 1\n$ python3 test_repeats.py\n✓ 3 tests passed"
+            }
           </pre>
           <div className="mt-2 flex items-center justify-center gap-1.5 rounded-full bg-muted py-1.5">
-            <Monitor className="size-3.5" /> View screen
+            <Monitor className="size-3.5" /> Show desktop
           </div>
         </div>
         <BotSays>
-          Fixed it. A date in the test was hard-coded to last year. All 42 tests
-          pass now.
+          Done. It works and all 3 tests pass. Both files are saved on my
+          computer.
         </BotSays>
       </ChatSequence>
     </Phone>
@@ -305,18 +292,18 @@ function GroupChatCard() {
     <Phone>
       <ChatHeader seed="team" name="Launch crew" status="Ada, Rex, Mia" />
       <ChatSequence>
-        <YouSay>The signup page is throwing a 500. Can someone look?</YouSay>
+        <YouSay>Ada, we need a script that renames photos by date.</YouSay>
         <div className="flex items-start gap-2">
           <ChatAvatar seed="Ada" className="size-6" />
           <span className="rounded-full bg-primary/10 px-3 py-1.5 text-[0.7rem]">
-            Handed off to <b>Rex</b>: he owns the codebase
+            Handed off to <b>Rex</b>: this one needs code
           </span>
         </div>
         <div className="flex items-start gap-2">
           <ChatAvatar seed="Rex" className="size-6" />
           <BotSays>
-            On it. The env var for the database was missing on the server. Added
-            it and redeployed.
+            Done. I wrote rename.py and tested it on 5 sample files. All 5 were
+            renamed correctly.
           </BotSays>
         </div>
       </ChatSequence>
@@ -335,7 +322,7 @@ function PrivacyCard() {
       </div>
       {[
         "One isolated computer per teammate",
-        "Only you can see your team and chats",
+        "Other users can't see your team or chats",
         "Let a teammate go and its computer goes too",
       ].map((item) => (
         <div
