@@ -8,40 +8,46 @@ import { cn } from "@/lib/utils"
 
 const TEAM = [
   {
+    id: "ada",
     name: "Ada",
     job: "Project planner",
     instructions:
       "Turn every goal into short steps. Put the riskiest one first and ask before you assume.",
   },
   {
+    id: "rex",
     name: "Rex",
     job: "Software engineer",
     instructions:
       "Write small scripts and test them before you reply. Explain each one in two sentences.",
   },
   {
+    id: "mia",
     name: "Mia",
     job: "Data analyst",
     instructions:
       "Work in Python. Show the main number first, then how you got it, and flag anything that looks off.",
   },
   {
+    id: "juno",
     name: "Juno",
-    job: "Content writer",
+    job: "Writing editor",
     instructions:
-      "Outline first, then draft. Short sentences, no jargon, and end every post with one clear next step.",
+      "Tighten wording and fix grammar while keeping my voice. Explain big changes in one line each.",
   },
   {
+    id: "otto",
     name: "Otto",
-    job: "QA tester",
+    job: "Code reviewer",
     instructions:
-      "Write tests for every script, run them, and list what fails and how to repeat it.",
+      "Point out bugs, security issues, and unclear code first. Suggest concrete fixes and skip style nitpicks.",
   },
   {
+    id: "lena",
     name: "Lena",
-    job: "Ops assistant",
+    job: "Tutor",
     instructions:
-      "Keep files in clear folders, name them by date and write a short summary of what changed.",
+      "Explain step by step with simple examples. Ask a quick question to check I understood before moving on.",
   },
 ]
 
@@ -93,7 +99,7 @@ export function TeamGallery({ signUpUrl }: { signUpUrl: string }) {
           </div>
         </div>
         <a
-          href={signUpUrl}
+          href={`${signUpUrl}?hire=${mate.id}`}
           className={cn(buttonVariants(), "h-10 rounded-full")}
         >
           Hire {mate.name}
