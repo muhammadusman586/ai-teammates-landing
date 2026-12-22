@@ -1,21 +1,35 @@
-# Next.js template
+# AI Teammates landing page
 
-This is a Next.js template with shadcn/ui.
+The public page for [AI Teammates](https://github.com/muhammadusman586/ai-teammates): AI teammates that each have a job and a cloud computer of their own.
 
-## Adding components
+![Landing page](docs/landing.png)
 
-To add components to your app, run the following command:
+- **Landing page:** https://ai-teammates-landing.vercel.app
+- **App:** https://ai-teammates-pi.vercel.app
+- **App code:** https://github.com/muhammadusman586/ai-teammates
+
+## Run it
 
 ```bash
-npx shadcn@latest add button
+npm install
+npm run dev -- -p 3100
 ```
 
-This will place the ui components in the `components` directory.
+Open http://localhost:3100.
 
-## Using components
+Both settings are optional and go in `.env.local`:
 
-To use the components in your app, import them as follows:
+| Variable | What it does | Default |
+| --- | --- | --- |
+| `NEXT_PUBLIC_APP_URL` | Where the sign-up and sign-in links go | `http://localhost:3000` |
+| `NEXT_PUBLIC_SITE_URL` | This page's address, used for social previews | `http://localhost:3100` |
 
-```tsx
-import { Button } from "@/components/ui/button";
+## Check it
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
 ```
+
+Built with Next.js, Tailwind CSS, shadcn/ui and DiceBear. Merging to `main` deploys to Vercel.

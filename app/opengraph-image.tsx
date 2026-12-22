@@ -42,17 +42,17 @@ export default function Image() {
       <div
         style={{
           marginTop: 40,
-          padding: "0 60px",
+          padding: "0 250px",
           textAlign: "center",
           fontSize: 64,
           fontWeight: 700,
           letterSpacing: -2,
         }}
       >
-        Teammates, AI that works as a team
+        AI teammates with their own computers
       </div>
       <div style={{ marginTop: 20, fontSize: 32, color: "#676a6d" }}>
-        Each one has its own computer in the cloud.
+        They run code, handle files and pass work to each other.
       </div>
       <div
         style={{

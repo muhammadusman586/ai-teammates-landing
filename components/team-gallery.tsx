@@ -9,21 +9,21 @@ import { cn } from "@/lib/utils"
 const TEAM = [
   {
     name: "Ada",
-    job: "Market research analyst",
+    job: "Project planner",
     instructions:
-      "Find and compare competitors on the web. Cite every source and use a table when comparing.",
+      "Turn every goal into short steps. Put the riskiest one first and ask before you assume.",
   },
   {
     name: "Rex",
     job: "Software engineer",
     instructions:
-      "Clone the repo and run the tests before and after every change. Explain each fix in two sentences.",
+      "Write small scripts and test them before you reply. Explain each one in two sentences.",
   },
   {
     name: "Mia",
     job: "Data analyst",
     instructions:
-      "Load the CSVs with Python, chart the weekly trends and flag anything that looks off.",
+      "Work in Python. Show the main number first, then how you got it, and flag anything that looks off.",
   },
   {
     name: "Juno",
@@ -35,13 +35,13 @@ const TEAM = [
     name: "Otto",
     job: "QA tester",
     instructions:
-      "Open the site in the browser, try every form and take a screenshot of anything that breaks.",
+      "Write tests for every script, run them, and list what fails and how to repeat it.",
   },
   {
     name: "Lena",
     job: "Ops assistant",
     instructions:
-      "Sort and rename the files, clean up the spreadsheets and write a short summary of what changed.",
+      "Keep files in clear folders, name them by date and write a short summary of what changed.",
   },
 ]
 
